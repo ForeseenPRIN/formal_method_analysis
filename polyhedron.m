@@ -3,11 +3,11 @@ model;
 
 % Define constraints matrix A and vector d for Ax <= d
 
-n = 7;  % dimension of x
-A = zeros(14, n);  % 14 = 7 variables * 2 inequalities each
-d = zeros(14, 1);
+n = 6;  % dimension of x
+A = zeros(12, n);  % 12 = 6 variables * 2 inequalities each
+d = zeros(12, 1);
 
-% Representing x = [0, 0, 10, 5, 0, 0, 5]'
+% Representing x = [0, 0, 10, 5, 0, 10]'
 
 % x1 = 0
 A(1,1) = 1;   % x1 ≤ 0
@@ -34,15 +34,10 @@ A(9,5) = 1;   % x5 ≤ 0
 A(10,5) = -1; % -x5 ≤ 0
 d(9:10) = [0; 0];
 
-% x6 = 0
-A(11,6) = 1;  % x6 ≤ 0
-A(12,6) = -1; % -x6 ≤ 0
-d(11:12) = [0; 0];
-
-% x7 = 5
-A(13,7) = 1;  % x7 ≤ 5
-A(14,7) = -1; % -x7 ≤ -5
-d(13:14) = [5; -5];
+% x6 = 10
+A(11,6) = 1;  % x6 ≤ 10
+A(12,6) = -1; % -x6 ≤ -10
+d(11:12) = [10; -10];
 
 tolatex(A,d)
 
@@ -68,7 +63,7 @@ for i = 1:STEPS
     %d(abs(d) < 1) = 0;
 
     % Normalize to prevent numerical issues
-    %[A, d] = normalize_polyhedron(A, d);
+    [A, d] = normalize_polyhedron(A, d);
     
     % Check if polyhedron becomes unbounded
     %[is_unbounded, direction] = is_polyhedron_unbounded(A);
